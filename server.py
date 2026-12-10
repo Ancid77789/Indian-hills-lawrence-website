@@ -14,10 +14,17 @@ from uuid import uuid4
 
 app = Flask(__name__)
 
-# Configure CORS
+# Configure CORS - Allow all origins for now, restrict in production
 CORS(app, resources={
     r"/api/*": {
-        "origins": ["http://localhost:5000", "http://localhost:3000", "http://localhost:8000", "file://"],
+        "origins": [
+            "http://localhost:5000", 
+            "http://localhost:3000", 
+            "http://localhost:8000", 
+            "file://",
+            "https://indianhillslawrence.com",
+            "https://*.herokuapp.com"
+        ],
         "methods": ["GET", "POST", "DELETE", "OPTIONS"],
         "allow_headers": ["Content-Type", "Authorization"]
     }
