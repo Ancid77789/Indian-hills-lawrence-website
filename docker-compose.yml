@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  board-approval:
+    build: .
+    container_name: indian-hills-approval
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - indian-hills
+
+networks:
+  indian-hills:
+    driver: bridge
